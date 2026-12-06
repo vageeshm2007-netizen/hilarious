@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import { generateStudySet } from "../lib/gemini";
+import { generateStudyMaterials } from "../lib/gemini";
 import { supabase } from "../lib/supabase";
 
 export default function Home() {
@@ -60,7 +60,7 @@ export default function Home() {
 
     setLoading(true);
     try {
-      const generated = await generateStudySet(cleanedText, uploadedName);
+      const generated = await generateStudyMaterials(cleanedText);
 
       const { data, error } = await supabase
         .from("study_sets")

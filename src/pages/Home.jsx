@@ -62,7 +62,6 @@ export default function Home() {
     try {
       const generated = await generateStudySet(cleanedText, uploadedName);
 
-      // Adjust column/payload keys below if your Supabase table uses different field names
       const { data, error } = await supabase
         .from("study_sets")
         .insert([
@@ -142,3 +141,35 @@ export default function Home() {
               <input
                 type="file"
                 accept=".pdf,.txt,.md,.csv,text/plain,application/pdf"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+            </label>
+
+            {fileName && (
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 border border-emerald-200">
+                Loaded: {fileName}
+              </span>
+            )}
+          </div>
+
+          <textarea
+            rows={8}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Paste your lecture notes, textbook summary, or extracted PDF text here..."
+            className="mt-4 w-full rounded-xl border border-slate-300 p-3.5 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none"
+          />
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-4 inline-flex items-center justify-center rounded-xl bg-indigo-950 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-900 disabled:opacity-60"
+          >
+            {loading ? "Extracting & Generating..." : "Generate Quiz, Flashcards & Schedule"}
+          </button>
+        </form>
+      </main>
+    </div>
+  );
+}
